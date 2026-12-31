@@ -1,5 +1,4 @@
-
-from flask import Flask, render_template_string
+from flask import Flask, render_template, request
 import random
 
 app = Flask(__name__)
@@ -38,136 +37,20 @@ facts = [
 ]
 
 
-HTML = """
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Random Fact Generator</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4ff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            width: 100%;
-            max-width: 500px;
-            padding: 40px;
-            border-radius: 18px;
-            text-align: center;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .icon {
-            font-size: 50px;
-        }
-
-        h1 {
-            color: #253b80;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #777;
-            margin-bottom: 30px;
-        }
-
-        .fact {
-            background: #f0f4ff;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            min-height: 120px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .fact p {
-            font-size: 18px;
-            line-height: 1.6;
-            color: #333;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            background: #405de6;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #3047c7;
-        }
-
-        .counter {
-            margin-top: 25px;
-            color: #888;
-            font-size: 13px;
-        }
-    </style>
-</head>
-
-<body>
-    <div class="container">
-
-        <div class="icon">💡</div>
-
-        <h1>Random Fact Generator</h1>
-
-        <p class="subtitle">
-            Discover something interesting every time!
-        </p>
-
-        <div class="fact">
-            <p>{{ fact }}</p>
-        </div>
-
-        <form method="POST">
-            <button type="submit">
-                Generate Another Fact ✨
-            </button>
-        </form>
-
-        <div class="counter">
-            Discover from {{ total_facts }} interesting facts.
-        </div>
-
-    </div>
-</body>
-</html>
-"""
-
-
 @app.route("/", methods=["GET", "POST"])
 def home():
+
+    if request.method == "POST":
+        print("Generate Another Fact button clicked!")
+
     fact = random.choice(facts)
 
-    return render_template_string(
-        HTML,
+    return render_template(
+        "index.html",
         fact=fact,
         total_facts=len(facts)
     )
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=5000, debug=True)
